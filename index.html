@@ -1107,7 +1107,7 @@
 (function () {
   var originalSubmit = window.handleSubmit;
   if (typeof originalSubmit !== 'function') return;
-  window.handleSubmit = async function () {
+  window.handleSubmit = async function (event) {
     var value = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
     var clientType = document.querySelector('input[name="clientType"]:checked');
     var data = {
@@ -1130,7 +1130,7 @@
         keepalive: true
       }).catch(function () {});
     }
-    return originalSubmit();
+    return originalSubmit(event);
   };
 })();
 </script>
