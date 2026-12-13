@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressure Washing in Palm Beach Gardens, FL | Lucieshine Services</title>
+<meta name="description" content="Pressure washing in Palm Beach Gardens, FL from $149. Roof cleaning from $249 and gutter cleaning from $99. 25% off. Call or text Lucieshine Services at (561) 307-8444.">
+<link rel="canonical" href="https://lucieshineservices.com/pressure-washing-palm-beach-gardens/">
+<style>body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#17301f;background:#f7faf7;line-height:1.6}header,footer{background:#14532d;color:#fff;padding:18px 24px}header a,footer a{color:#facc15;font-weight:bold;text-decoration:none}main{max-width:880px;margin:0 auto;padding:32px 20px 48px}h1{line-height:1.2}.price,form{background:#fff;border:1px solid #d7e5d7;border-radius:12px;padding:20px;margin:24px 0}form{display:grid;gap:12px}label{font-weight:bold;display:grid;gap:6px}input,select,textarea{font:inherit;padding:11px;border:1px solid #9db8a2;border-radius:8px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:13px;font:inherit;font-weight:bold;cursor:pointer}.call{display:inline-block;background:#facc15;color:#17301f;padding:12px 18px;border-radius:8px;font-weight:bold;text-decoration:none}.cities a{margin-right:14px}</style>
+</head>
+<body>
+<header><a href="/">Lucieshine Services</a> &nbsp;|&nbsp; <a href="tel:+15613078444">(561) 307-8444</a></header>
+<main>
+<p>Pressure washing &middot; Palm Beach Gardens, FL</p>
+<h1>Pressure Washing in Palm Beach Gardens, FL</h1>
+<p>Lucieshine Services offers pressure washing for driveways, sidewalks, decks, fences and building exteriors in Palm Beach Gardens. Roof cleaning and gutter cleaning are also available.</p>
+<p><a class="call" href="tel:+15613078444">Call or text (561) 307-8444</a></p>
+<section class="price"><h2>Prices</h2><ul>
+<li>Pressure washing: from <strong>$149</strong></li>
+<li>Roof cleaning: from <strong>$249</strong></li>
+<li>Gutter cleaning: from <strong>$99</strong></li>
+<li><strong>25% off</strong> — ask for details when you request a quote.</li>
+</ul></section>
+<h2>Request a quote</h2>
+<p>Tell us what you need cleaned in Palm Beach Gardens and how to reach you.</p>
+<form name="city-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="leadForm">
+<input type="hidden" name="form-name" value="city-lead">
+<input type="hidden" name="city" value="Palm Beach Gardens">
+<p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
+<label>Name <input name="name" autocomplete="name" required></label>
+<label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+<label>Email <input name="email" type="email" autocomplete="email"></label>
+<label>Service <select name="service" required><option value="">Choose a service</option><option>Pressure Washing</option><option>Roof Cleaning</option><option>Gutter Cleaning</option></select></label>
+<label>What needs cleaning? <textarea name="message" rows="4"></textarea></label>
+<button type="submit">Request my quote</button>
+<p id="leadStatus" role="status"></p>
+</form>
+<h2>Pressure washing in other cities</h2>
+<p class="cities"><a href="/pressure-washing-port-st-lucie/">Port St. Lucie</a><a href="/pressure-washing-west-palm-beach/">West Palm Beach</a><a href="/pressure-washing-jupiter/">Jupiter</a><a href="/pressure-washing-wellington/">Wellington</a><a href="/pressure-washing-stuart/">Stuart</a></p>
+</main>
+<footer>Lucieshine Services &middot; <a href="tel:+15613078444">(561) 307-8444</a> &middot; <a href="/">lucieshineservices.com</a></footer>
+<script>
+document.getElementById('leadForm').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  var form = event.target;
+  var status = document.getElementById('leadStatus');
+  var data = new FormData(form);
+  status.textContent = 'Sending...';
+  var netlify = fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(data).toString()});
+  var formspree = fetch('https://formspree.io/f/maqdglyw', {method: 'POST', headers: {'Accept': 'application/json'}, body: data});
+  var results = await Promise.allSettled([netlify, formspree]);
+  var sent = results.some(function (r) { return r.status === 'fulfilled' && r.value.ok; });
+  if (sent) { form.reset(); status.textContent = 'Thanks — your request was sent. We will be in touch soon.'; }
+  else { status.textContent = 'Something went wrong. Please call or text (561) 307-8444.'; }
+});
+</script>
+</body>
+</html>
