@@ -1079,4 +1079,60 @@
 </script>
 
 <div class="ls-mobile-bar" role="navigation" aria-label="Quick contact"><a class="ls-call" href="tel:+15613078444">📞 Call</a><a class="ls-text" href="sms:+15613078444?&amp;body=Hi%20Lucieshine!%20Here%27s%20a%20photo%20for%20a%20free%20quote.%20My%20city%20is%3A%20">📸 Text a Photo</a><a class="ls-book" href="#booking">📅 Book</a></div><script>window.dataLayer=window.dataLayer||[];document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';var ev=h.indexOf('tel:')===0?'click_to_call':h.indexOf('sms:')===0?'click_to_text':h==='#booking'?'click_book':h.indexOf('/blog')===0?'click_blog':null;if(ev){window.dataLayer.push({event:ev,link_url:h,page_location:location.href});}});document.querySelectorAll('.service-card,.review-card').forEach(function(el){el.classList.add('ls-reveal')});if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('ls-in');io.unobserve(en.target);}})},{threshold:.12});document.querySelectorAll('.ls-reveal').forEach(function(el){io.observe(el)});}else{document.querySelectorAll('.ls-reveal').forEach(function(el){el.classList.add('ls-in')});}document.querySelectorAll('img:not([loading])').forEach(function(img){img.setAttribute('loading','lazy');img.setAttribute('decoding','async');});</script></body>
+
+<!-- Lead capture: Netlify Forms copy of every booking (Formspree maqdglyw remains the backup) -->
+<nav aria-label="Pressure washing by city" style="background:#14532d;color:#fff;padding:20px 24px 84px;font-family:Arial,Helvetica,sans-serif;line-height:1.8">
+<strong>Pressure washing by city:</strong>
+<a href="/pressure-washing-port-st-lucie/" style="color:#facc15;margin-left:12px">Port St. Lucie</a>
+<a href="/pressure-washing-west-palm-beach/" style="color:#facc15;margin-left:12px">West Palm Beach</a>
+<a href="/pressure-washing-palm-beach-gardens/" style="color:#facc15;margin-left:12px">Palm Beach Gardens</a>
+<a href="/pressure-washing-jupiter/" style="color:#facc15;margin-left:12px">Jupiter</a>
+<a href="/pressure-washing-wellington/" style="color:#facc15;margin-left:12px">Wellington</a>
+<a href="/pressure-washing-stuart/" style="color:#facc15;margin-left:12px">Stuart</a>
+</nav>
+<form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input type="hidden" name="form-name" value="booking">
+<input name="bot-field">
+<input name="name">
+<input name="email">
+<input name="phone">
+<input name="clientType">
+<input name="service">
+<input name="preferredDate">
+<input name="preferredTime">
+<input name="address">
+<textarea name="details"></textarea>
+</form>
+<script>
+(function () {
+  var originalSubmit = window.handleSubmit;
+  if (typeof originalSubmit !== 'function') return;
+  window.handleSubmit = async function () {
+    var value = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var clientType = document.querySelector('input[name="clientType"]:checked');
+    var data = {
+      'form-name': 'booking',
+      name: (value('fname') + ' ' + value('lname')).trim(),
+      email: value('email'),
+      phone: value('phone'),
+      clientType: clientType ? clientType.value : 'Homeowner',
+      service: value('service'),
+      preferredDate: value('prefDate'),
+      preferredTime: value('prefTime'),
+      address: value('address'),
+      details: value('details')
+    };
+    if (value('fname') && data.email && data.service && data.address) {
+      fetch('/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams(data).toString(),
+        keepalive: true
+      }).catch(function () {});
+    }
+    return originalSubmit();
+  };
+})();
+</script>
+</body>
 </html>
