@@ -72,8 +72,6 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <!-- Stripe -->
-  <script src="https://js.stripe.com/v3/"></script>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -387,14 +385,6 @@
       color: var(--white);
     }
 
-    /* Stripe */
-    #card-element-wrap {
-      background: var(--cream);
-      border: 1.5px solid rgba(200,169,110,0.3);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-    #card-errors { color: #c0392b; font-size: 0.83rem; margin-top: 6px; min-height: 18px; }
     .deposit-note {
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -470,7 +460,7 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
       font-size: 0.8rem;
     }
-    .stripe-badge {
+    .pay-badge {
       display: flex; align-items: center; gap: 8px;
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.1);
@@ -542,7 +532,7 @@
 
 <!-- Announcement Bar -->
 <div class="announcement">
-  🎉 <span>Limited Time:</span> 📍 Palm Beach → Port St. Lucie · Free Quotes · <a href="tel:+15613078444" style="color:inherit;font-weight:800" aria-label="Call Lucieshine Services">(561) 307-8444</a> | Get 25% Off Your First Service!
+  🎉 <span>Limited Time:</span> 📍 Palm Beach → Port St. Lucie · Free Quotes · <a href="tel:+15613078444" style="color:inherit;font-weight:800" aria-label="Call Lucieshine Services">(561) 307-8444</a> | 25% Off Pressure Washing + Junk Removal!
 </div>
 
 <!-- Nav -->
@@ -658,8 +648,8 @@
     </div>
     <div class="why-item">
       <div class="icon">💳</div>
-      <h4>Easy Online Payment</h4>
-      <p>Secure Stripe checkout. Pay your deposit online and get an instant invoice.</p>
+      <h4>Pay After Done</h4>
+      <p>No deposit for everybody. Confirm your appointment, pay cash/Zelle after the work is done.</p>
     </div>
     <div class="why-item">
       <div class="icon">📸</div>
@@ -669,7 +659,7 @@
   </div>
 </section>
 
-<section class="ls-section" id="how-it-works"><div class="ls-wrap"><div class="ls-tag">How It Works</div><h2 class="ls-title">A Cleaner Property in 3 Easy Steps</h2><p class="ls-sub">No pressure, no obligation — just a fast free quote and a crew that shows up on time.</p><div class="ls-grid"><article class="ls-card ls-reveal"><div class="ls-num">1</div><h3>Text a Photo</h3><p>Text a photo of your driveway, roof, junk, or handyman project to <a href="tel:+15613078444" style="color:#1a3d16;font-weight:800">(561) 307-8444</a> with your city. Pressure washing starts at $149, roof cleaning at $249, gutter cleaning at $99.</p></article><article class="ls-card ls-reveal"><div class="ls-num">2</div><h3>Get a Free Exact Quote</h3><p>We reply with a free quote and 25% off right now. Book online with a secure $25 Stripe deposit credited to your invoice, or call/text to schedule.</p></article><article class="ls-card ls-reveal"><div class="ls-num">3</div><h3>We Arrive &amp; Make It Shine</h3><p>Licensed &amp; insured crew, same-day/next-day availability, and before &amp; after photos on every job. Not happy? We come back and make it right.</p></article></div><p style="text-align:center;margin-top:36px"><a class="ls-btn" href="sms:+15613078444?&amp;body=Hi%20Lucieshine!%20Here%27s%20a%20photo%20for%20a%20free%20quote.%20My%20city%20is%3A%20">📸 Text a Photo for a Free Quote</a></p></div></section><!-- Booking Section -->
+<section class="ls-section" id="how-it-works"><div class="ls-wrap"><div class="ls-tag">How It Works</div><h2 class="ls-title">A Cleaner Property in 3 Easy Steps</h2><p class="ls-sub">No pressure, no obligation — just a fast free quote and a crew that shows up on time.</p><div class="ls-grid"><article class="ls-card ls-reveal"><div class="ls-num">1</div><h3>Text a Photo</h3><p>Text a photo of your driveway, roof, junk, or handyman project to <a href="tel:+15613078444" style="color:#1a3d16;font-weight:800">(561) 307-8444</a> with your city. Pressure washing starts at $149, roof cleaning at $249, gutter cleaning at $99.</p></article><article class="ls-card ls-reveal"><div class="ls-num">2</div><h3>Get a Free Exact Quote</h3><p>We reply with a free quote and 25% off right now. Text a photo, agree the price, confirm address/access and a 2-hour window, reply YES — morning YES or we don't roll. Pay after done.</p></article><article class="ls-card ls-reveal"><div class="ls-num">3</div><h3>We Arrive &amp; Make It Shine</h3><p>Licensed &amp; insured crew, same-day/next-day availability, and before &amp; after photos on every job. Not happy? We come back and make it right.</p></article></div><p style="text-align:center;margin-top:36px"><a class="ls-btn" href="sms:+15613078444?&amp;body=Hi%20Lucieshine!%20Here%27s%20a%20photo%20for%20a%20free%20quote.%20My%20city%20is%3A%20">📸 Text a Photo for a Free Quote</a></p></div></section><!-- Booking Section -->
 <section id="booking">
   <div class="booking-wrap">
     <div class="booking-info">
@@ -687,8 +677,8 @@
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-text">
-            <h4>Pay a Small Deposit Online</h4>
-            <p>Secure your spot with a $25 deposit via Stripe. Fully credited to your invoice.</p>
+            <h4>Confirm Your Appointment</h4>
+            <p>Photo, agreed price, address/access, 2-hour window, YES reply, morning YES. No deposit for everybody — pay cash/Zelle after done.</p>
           </div>
         </div>
         <div class="step">
@@ -776,24 +766,17 @@
         </div>
 
         
-        <div class="form-group">
-          <label>💳 Secure $25 Deposit (Stripe)</label>
-          <div id="card-element-wrap">
-            <div id="card-element"><!-- Stripe injects here --></div>
-          </div>
-          <div id="card-errors"></div>
-          <p class="deposit-note">🔒 Secured by Stripe. $25 deposit credited to your final invoice.</p>
-        </div>
+        <p class="deposit-note">📸 Text photos to (561) 307-8444 for a free exact quote. Confirmed appointment only — pay after done.</p>
 
         <button class="submit-btn" id="submitBtn" onclick="handleSubmit(event)">
-          ✅ Request Booking
+          ✅ Request Appointment
         </button>
       </div>
 
       <div class="form-success" id="formSuccess">
         <div class="check">🎉</div>
-        <h3>You're Booked!</h3>
-        <p>Thank you! We've received your booking request. Check your email for confirmation and your invoice. We'll call to confirm your appointment within 2 hours.</p>
+        <h3>Request Received!</h3>
+        <p>Thank you! We've received your booking request. Text photos to (561) 307-8444. We'll confirm price, address/access and a 2-hour window — reply YES, then morning YES. Pay after done.</p>
       </div>
     </div>
   </div>
@@ -891,7 +874,7 @@
   </div>
   <div class="footer-bottom">
     <span>© 2026 Lucieshine Services · lucieshineservices.com · All rights reserved.</span>
-    <div class="stripe-badge">🔒 Payments secured by Stripe</div>
+    <div class="pay-badge">📸 Text a photo: (561) 307-8444 · Free estimate</div>
   </div>
 </footer>
 
@@ -951,7 +934,7 @@
       }
     } catch(err) {
       btn.disabled = false;
-      btn.textContent = '✅ Confirm Booking';
+      btn.textContent = '✅ Request Appointment';
       alert('Something went wrong. Please call us at (561) 307-8444 to book.');
     }
   }
